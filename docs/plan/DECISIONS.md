@@ -1,0 +1,13 @@
+# DentalCraft – decisions overriding/adding to PLAN.md (2026-10-31)
+- Full rewrite in Rust (no PyO3 bridge). Project format `.dcprj`.
+- Repos (all PRIVATE, org dnviti-personal-org): umbrella `dentalcraft` (no code, no versioning) + submodules `dentalcraft-core`, `dentalcraft-app`, `dentalcraft-aligners`, `dentalcraft-server` (Go).
+- Local root: /home/daniele/Documents/repos/dentalcraft ; submodules at ./dentalcraft-core etc.
+- Versioning = golgari-cloud logic: each submodule own release-please (release-type rust / go), single package ".", include-component-in-tag false, tags vX.Y.Z, bump-minor-pre-major true, initial-version 0.1.0, trunk main; superproject pointer bumps manual `chore(submodule): ...`; superproject has `.github/workflows/submodules.yml` validating .gitmodules (copy from /home/daniele/Documents/repos/golgari-cloud/.github/workflows/submodules.yml).
+- CI runs on `runs-on: golgari-dev` (self-hosted ARC, DinD; toolchains must be installed by the job: dtolnay/rust-toolchain, actions/setup-go). No GPU/Vulkan on runners.
+- Cross-repo private access in CI: read-only SSH deploy keys on each dependency repo (dentalcraft-core, dentalcraft-aligners), private keys stored as repo secrets in consumers; job uses webfactory/ssh-agent + `git config --global url."git@github.com:dnviti-personal-org/".insteadOf "https://github.com/dnviti-personal-org/"`; cargo `net.git-fetch-with-cli = true`.
+- Auth server storage: SQLite (pure Go, modernc.org/sqlite) on a Knative volume — NOT Postgres (no managed DB on golgari). Keep Store interface + memstore. Deploy: container image on ghcr, Knative on golgari serverless, customer daniele-viti, port 8080, health `/healthz`, distroless static (pattern: /home/daniele/Documents/repos/whatsapp-mcp/Dockerfile). Deploy only after user sees the preview.
+- UI: English base + Italian translation (Fluent .ftl, runtime switch). Module display name "Aligners"/"Allineatori", internal id `aligners`.
+- Toolchain: Rust 1.99.1 at ~/.cargo/bin -> always `export PATH="$HOME/.cargo/bin:$PATH"`. No cmake/g++ : no C++ crates (rustls+ring, not aws-lc). No -devel wayland/x11 pkgs: rely on winit dlopen.
+- Old plugin (read-only reference/oracle): /home/daniele/Documents/repos/blender-ortho-aligner
+- Commits: conventional commits, end messages with `Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>`. Only commit your own paths (`git add <paths>`), never `git add -A` in shared repos.
+- Hard stop 23:30 Europe/Rome; no risky/long ops after 23:00.
