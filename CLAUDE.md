@@ -61,6 +61,8 @@ cargo fmt --check && cargo clippy --all-targets -- -D warnings && cargo test   #
 go vet ./... && gofmt -l . && go test -race ./...                               # server
 ```
 
+Builds inside the superproject use sccache (`rustc-wrapper`) and the mold linker, set in `.cargo/config.toml` (Fedora: `sudo dnf install mold sccache`). `ci-local.sh` and `release-local.sh` build outside the superproject with a clean environment, so they never use them and stay identical to the runners. `sccache --show-stats` shows the cache hits.
+
 Dev sign-in: `demo@dentalcraft.local` / `dentalcraft-demo`. A debug build uses `http://127.0.0.1:8787` as issuer; a release build uses the production URL, so point it at the dev server with `DC_AUTH_ISSUER=http://127.0.0.1:8787`.
 
 Auth integration test (off by default, needs the Go server):
