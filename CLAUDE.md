@@ -137,5 +137,3 @@ ZIP container. First entry `mimetype` (stored): `application/vnd.dentalcraft.pro
 Conventional commits. Only `git add` your own paths, never `git add -A`. End every commit message with a blank line and:
 
 `Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>`
-
-Working hours: stop by 23:30 Europe/Rome; no risky or long operations after 23:00.
